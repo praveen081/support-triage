@@ -1,5 +1,15 @@
 # SupportDesk: ticket system with ML-assisted triage
 
+## Screenshots
+
+**ML triage service: predicting category and priority**
+
+![ML prediction API](docs/screenshots/predict-docs.png)
+
+**All tests passing**
+
+![Tests passing](docs/screenshots/tests.png)
+
 A support-ticket backend. Customers raise tickets; the system **classifies each ticket's category and
 priority with a Python ML service**, **auto-assigns it to the least-busy agent**, and enforces a strict
 ticket lifecycle. If the ML service is down, ticket creation keeps working through a rule-based fallback.
