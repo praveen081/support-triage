@@ -1,0 +1,31 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - run: mvn -B test
+        working-directory: ticket-service
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: triage-service/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+        working-directory: triage-service
+      - run: python train.py
+        working-directory: triage-service
+      - run: pytest -q
+        working-directory: triage-service

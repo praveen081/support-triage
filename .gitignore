@@ -1,0 +1,16 @@
+# Java / Maven
+target/
+*.class
+*.jar
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+triage-service/models/
+# IDEs / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
